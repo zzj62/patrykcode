@@ -114,7 +114,7 @@ fn main() {
     let title = env("OPENCODE_RUNE_WINDOW_TITLE").unwrap_or_else(|| "patrykcode".into());
     let version = env("OPENCODE_RUNE_VERSION").or_else(|| env("CARGO_PKG_VERSION")).unwrap_or_default();
     let dir = std::path::PathBuf::from(env("CARGO_MANIFEST_DIR").unwrap_or_default());
-    let icon = dir.join("assets/icon.ico");
+    let icon = dir.join("assets/patrykcode.ico");
     let manifest = dir.join("assets/windows/app.manifest");
     let resources = win_install::resources::Resources::new(&icon, &manifest, win_install::EXE, &version).names(&title, &title, win_install::PUBLISHER);
     if let Err(e) = win_install::resources::embed(&resources) {

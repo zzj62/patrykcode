@@ -33,7 +33,7 @@ m.add_data(db, "Property", [
     ("ARPNOMODIFY", "1"),
     ("INSTALLLEVEL", "1"),
 ])
-m.add_data(db, "Icon", [("rabbit.ico", m.Binary(str(assets / "icon.ico")))])
+m.add_data(db, "Icon", [("rabbit.ico", m.Binary(str(assets / "patrykcode.ico")))])
 cab = m.CAB("patrykcode.cab")
 feature = m.Feature(db, "Main", "Patrykcode", "Patrykcode Desktop", 1)
 
@@ -61,9 +61,7 @@ def include(directory, source):
 program = include(app, exe)
 for name in ("mtb", "retratos", "focus", "night", "clip5", "clip6"):
     for ext in (".glass.mp4", ".wav"):
-        source = assets / "backgrounds" / (name + ext)
-        if source.is_file():
-            include(media, source)
+        include(media, assets / "backgrounds" / (name + ext))
 for name in ("opencode-cli.exe", "opencode-cli.version", "LICENSE", "THIRD_PARTY_NOTICES.md"):
     include(engine, runtime / name)
 

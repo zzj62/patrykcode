@@ -10,7 +10,7 @@ pub(super) static ICON: Slot<Tray> = Slot::new();
 
 pub(super) fn create(app: AppHandle<App>) -> Result<Tray, TrayError> {
     let product = crate::launch::product();
-    let png: &[u8] = include_bytes!("../../../assets/icon/art-512.png");
+    let png: &[u8] = include_bytes!("../../../assets/patrykcode.png");
     let spec = TraySpec::new(product.id(), product.name(), TrayIcon::from_png(png)?)
         .tooltip(product.name())
         .menu(vec![

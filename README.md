@@ -14,9 +14,15 @@ cargo build --locked --profile release-quick -p opencode-desktop --bin patrykcod
 
 Para el servidor local se necesita la CLI de OpenCode. El empaquetado MSI opcional usa Python 3.12 de 64 bits y los archivos del motor de OpenCode instalados localmente.
 
-## Recursos locales
+## Recursos de la aplicación
 
-Esta copia utiliza el icono de OpenCode y el fondo predeterminado. Los clips, el audio, las conversaciones y las preferencias personales se mantienen fuera del repositorio. Los fondos opcionales se cargan desde `packages/desktop/apps/desktop/assets/backgrounds/`. Cada archivo `.glass.mp4` contiene la imagen y su versión desenfocada una junto a otra. La pista `.wav` usa el mismo nombre base.
+Se incluyen el icono del conejo y seis fondos con audio. En el menú Fondo puedes elegir un vídeo o volver al fondo predeterminado. Usa Ctrl + coma para retroceder y Ctrl + punto para avanzar.
+
+Los archivos de `packages/desktop/apps/desktop/assets/backgrounds/` contienen el vídeo y su versión desenfocada en un mismo MP4. Cada pista WAV se reproduce en bucle junto con su vídeo.
+
+## Ajustes personales
+
+Las preferencias, las conversaciones y las credenciales se mantienen fuera del repositorio.
 
 La opción auto JB requiere un archivo local `JB.txt` en la raíz. Al activarla, su contenido se comparte con el servidor y el modelo como instrucciones de sesión. No incluyas secretos.
 
