@@ -12,11 +12,11 @@ struct Clip {
 
 impl Clip {
     fn path(&self) -> std::path::PathBuf {
-        std::env::current_exe().ok()
-                .and_then(|exe| Some(exe.parent()?.join("assets/backgrounds")))
-                .filter(|dir| dir.is_dir())
-                .unwrap_or_else(|| std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("assets/backgrounds"))
-                .join(self.id)
+        let exe = std::env::current_exe().unwrap_or_default();
+        let base = exe.parent().unwrap_or_else(|| std::path::Path::new("."));
+        let assets = base.join("assets/backgrounds");
+        if assets.is_dir() { return assets.join(self.id); }
+        base.join("../../apps/desktop/assets/backgrounds").join(self.id)
     }
 
     fn cover(&self, width: f32, height: f32) -> (f32, f32) {

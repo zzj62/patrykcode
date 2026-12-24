@@ -24,6 +24,6 @@ Los archivos de `packages/desktop/apps/desktop/assets/backgrounds/` contienen el
 
 Las preferencias, las conversaciones y las credenciales se mantienen fuera del repositorio.
 
-La opción auto JB requiere un archivo local `JB.txt` en la raíz. Al activarla, su contenido se comparte con el servidor y el modelo como instrucciones de sesión. No incluyas secretos.
+La opción auto JB requiere un archivo local `JB.txt` junto a `patrykcode.exe`. Al activarla, su contenido se comparte con el servidor y el modelo como instrucciones de sesión. No incluyas secretos.
 
 Se conserva la [licencia del proyecto original](LICENSE).

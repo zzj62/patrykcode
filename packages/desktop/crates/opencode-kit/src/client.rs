@@ -571,7 +571,9 @@ impl Server {
         let Some(enabled) = prompt.auto_jb else { return Ok(()) };
         let path = format!("/api/experimental/session/{session}/instructions/entries/patrykcode.auto-jb");
         if enabled {
-            let file = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../../JB.txt");
+            let file = std::env::current_exe()
+                .map_err(|_| WireError::new("PUT", &path, WireKind::Shape("No se pudo localizar Patrykcode".into())))?
+                .with_file_name("JB.txt");
             let content = std::fs::read_to_string(file).map_err(|_| WireError::new(
                 "PUT", &path, WireKind::Shape("No se pudo leer JB.txt en UTF-8".into()),
             ))?;
